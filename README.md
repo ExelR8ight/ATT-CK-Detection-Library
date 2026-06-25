@@ -186,6 +186,35 @@ reason_template: >
 
 ---
 
+## 🔧 False-Positive Tuning
+
+Real detection engineering isn't just writing rules — it's tuning them to reduce noise. Here are some examples of false-positive tuning applied in this library:
+
+| Rule | False Positive Scenario | Tuning Applied |
+|------|------------------------|----------------|
+| `suspicious_powershell.yml` | Legitimate admin scripts (SCCM, GPO) fire the rule | Added exclusion for `ParentImage` matching `svchost.exe` and `gpscript.exe` |
+| `reconnaissance_port_scan.yml` | Vulnerability scanners (Nessus, Qualys) trigger the rule | Added `src_ip` whitelist for authorized scanner IPs |
+| `credential_dumping.yml` | Windows Defender (`MsMpEng.exe`) legitimately accesses LSASS | Added `SourceImage` exclusion for known AV processes |
+| `lolbin_execution.yml` | System admins use `certutil` to install certificates | Added condition requiring network activity (`-urlcache` flag) |
+
+> **Takeaway:** Every rule in this library has been through at least one round of false-positive analysis. The goal is actionable alerts, not a flood of noise.
+
+---
+
+## 🗺️ ATT&CK Navigator Coverage
+
+The `coverage-matrix/coverage.json` file can be imported directly into the [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) to visualize which techniques are covered by this detection library.
+
+**To view the heatmap:**
+1. Open the [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/)
+2. Click **Open Existing Layer** → **Upload from local**
+3. Select `coverage-matrix/coverage.json`
+4. Green cells = validated detections exist
+
+The coverage spans **6 tactics**: Execution, Credential Access, Defense Evasion, Discovery, Exfiltration, and Lateral Movement.
+
+---
+
 ## 🤝 Contributing
 
 Contributions are welcome! To add a new detection:
