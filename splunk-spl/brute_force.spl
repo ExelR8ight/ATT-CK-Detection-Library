@@ -1,0 +1,10 @@
+`-- Splunk SPL: Brute Force Authentication Attack --`
+`-- MITRE ATT&CK: T1110.001 (Credential Access) --`
+
+index=main (sourcetype="WinEventLog:Security" EventCode=4625) OR (sourcetype="linux_secure" "authentication failure")
+| bin _time span=15m
+| stats count as login_failure_count, dc(TargetUserName) as targeted_accounts, values(IpAddress) as source_ips BY host, _time
+| where login_failure_count > 10
+| eval severity=case(login_failure_count > 100, "critical", login_failure_count > 50, "high", 1==1, "medium")
+| eval attack_technique="T1110.001", tactic="Credential Access"
+| table _time host login_failure_count targeted_accounts source_ips severity attack_technique

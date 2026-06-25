@@ -1,0 +1,29 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        { "terms": { "event.code": ["4625"] } }
+      ],
+      "filter": [
+        { "range": { "@timestamp": { "gte": "now-15m" } } }
+      ]
+    }
+  },
+  "aggs": {
+    "by_host": {
+      "terms": { "field": "host.name" },
+      "aggs": {
+        "failure_count": { "value_count": { "field": "event.code" } },
+        "targeted_accounts": { "cardinality": { "field": "winlog.event_data.TargetUserName" } }
+      }
+    }
+  },
+  "_meta": {
+    "sigma_id": "sigma-access-001",
+    "mitre_attack": "T1110.001",
+    "tactic": "Credential Access",
+    "severity": "high",
+    "description": "High volume of authentication failures indicating brute force or password spraying.",
+    "threshold": "login_failure_count >= 10"
+  }
+}

@@ -1,0 +1,11 @@
+`-- Splunk SPL: Suspicious PowerShell Activity --`
+`-- MITRE ATT&CK: T1059.001 (Execution) --`
+
+index=main sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| where Image="*\\powershell.exe" OR Image="*\\pwsh.exe"
+| bin _time span=15m
+| stats count as powershell_count, dc(CommandLine) as unique_commands BY host, _time
+| where powershell_count > 10
+| eval severity=case(powershell_count > 50, "critical", powershell_count > 20, "high", 1==1, "medium")
+| eval attack_technique="T1059.001", tactic="Execution"
+| table _time host powershell_count unique_commands severity attack_technique

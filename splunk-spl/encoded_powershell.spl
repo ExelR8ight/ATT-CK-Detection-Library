@@ -1,0 +1,10 @@
+`-- Splunk SPL: Encoded PowerShell Execution --`
+`-- MITRE ATT&CK: T1059.001 (Execution) --`
+
+index=main sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| eval cmd_lower=lower(CommandLine)
+| where like(cmd_lower, "%-encodedcommand%") OR like(cmd_lower, "%-enc %") OR like(cmd_lower, "%frombase64string%")
+| stats count as encoded_command_count, dc(host) as affected_hosts, values(Image) as processes BY host, _time
+| where encoded_command_count >= 1
+| eval severity="high", attack_technique="T1059.001", tactic="Execution"
+| table _time host processes encoded_command_count severity attack_technique

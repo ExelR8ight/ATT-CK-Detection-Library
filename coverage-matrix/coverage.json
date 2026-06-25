@@ -1,0 +1,101 @@
+{
+  "name": "ATT&CK Detection Library - Coverage Layer",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Coverage matrix for the ATT&CK-Mapped Detection Library. Green = validated detection exists.",
+  "techniques": [
+    {
+      "techniqueID": "T1046",
+      "tactic": "discovery",
+      "color": "#31a354",
+      "comment": "Sigma: reconnaissance_port_scan.yml | Validated with Invoke-AtomicTest T1046",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "color": "#31a354",
+      "comment": "Sigma: suspicious_powershell.yml, encoded_powershell.yml | Validated with Invoke-AtomicTest T1059.001",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1110.001",
+      "tactic": "credential-access",
+      "color": "#31a354",
+      "comment": "Sigma: brute_force.yml | Validated with Invoke-AtomicTest T1110.001",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1003",
+      "tactic": "credential-access",
+      "color": "#31a354",
+      "comment": "Sigma: credential_dumping.yml | Validated with Invoke-AtomicTest T1003",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1048",
+      "tactic": "exfiltration",
+      "color": "#31a354",
+      "comment": "Sigma: data_exfiltration.yml | Validated with Invoke-AtomicTest T1048",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1055",
+      "tactic": "defense-evasion",
+      "color": "#31a354",
+      "comment": "Sigma: defense_evasion.yml | Validated with Invoke-AtomicTest T1055",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1218",
+      "tactic": "defense-evasion",
+      "color": "#31a354",
+      "comment": "Sigma: lolbin_execution.yml | Validated with Invoke-AtomicTest T1218",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1059",
+      "tactic": "execution",
+      "color": "#31a354",
+      "comment": "Sigma: malware_execution.yml | Validated with Invoke-AtomicTest T1059",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1021",
+      "tactic": "lateral-movement",
+      "color": "#31a354",
+      "comment": "Sigma: lateral_movement.yml | Validated with Invoke-AtomicTest T1021",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "persistence",
+      "color": "#31a354",
+      "comment": "Sigma: insider_threat.yml | Validated with Invoke-AtomicTest T1078",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1566.001",
+      "tactic": "initial-access",
+      "color": "#31a354",
+      "comment": "Sigma: phishing_document.yml | Validated with Invoke-AtomicTest T1566.001",
+      "score": 100
+    },
+    {
+      "techniqueID": "T1498",
+      "tactic": "impact",
+      "color": "#31a354",
+      "comment": "Sigma: ddos_network_flood.yml | Validated with Invoke-AtomicTest T1498",
+      "score": 100
+    }
+  ],
+  "gradient": {
+    "colors": ["#ff6666", "#ffe766", "#31a354"],
+    "minValue": 0,
+    "maxValue": 100
+  }
+}

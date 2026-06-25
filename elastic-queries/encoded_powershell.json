@@ -1,0 +1,35 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "bool": {
+            "should": [
+              { "wildcard": { "process.command_line": "*-encodedCommand*" } },
+              { "wildcard": { "process.command_line": "*-enc *" } },
+              { "wildcard": { "process.command_line": "*FromBase64String*" } }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              { "wildcard": { "process.executable": "*\\powershell.exe" } },
+              { "wildcard": { "process.executable": "*\\pwsh.exe" } }
+            ]
+          }
+        }
+      ],
+      "filter": [
+        { "range": { "@timestamp": { "gte": "now-15m" } } }
+      ]
+    }
+  },
+  "_meta": {
+    "sigma_id": "sigma-exec-002",
+    "mitre_attack": "T1059.001",
+    "tactic": "Execution",
+    "severity": "high",
+    "description": "Detects Base64-encoded PowerShell commands commonly used for defense evasion and payload delivery."
+  }
+}

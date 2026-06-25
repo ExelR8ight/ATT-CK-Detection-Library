@@ -1,0 +1,11 @@
+`-- Splunk SPL: Data Exfiltration --`
+`-- MITRE ATT&CK: T1048 (Exfiltration) --`
+
+index=main sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" OR sourcetype="suricata"
+| bin _time span=15m
+| stats count(eval(sourcetype="suricata")) as network_events, count(eval(EventCode=11)) as file_create_count, sum(bytes_out) as total_bytes_out BY host, _time
+| where file_create_count > 10 AND network_events > 5
+| eval total_mb=round(total_bytes_out/1024/1024,2)
+| eval severity=case(total_mb > 100, "critical", total_mb > 10, "high", 1==1, "medium")
+| eval attack_technique="T1048", tactic="Exfiltration"
+| table _time host file_create_count network_events total_mb severity attack_technique

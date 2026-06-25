@@ -1,0 +1,10 @@
+`-- Splunk SPL: Reconnaissance Port Scan --`
+`-- MITRE ATT&CK: T1046 (Discovery) --`
+
+index=main sourcetype="suricata"
+| bin _time span=15m
+| stats dc(dest_port) as unique_dest_ports, count as connection_count, dc(dest_ip) as unique_targets BY src_ip, _time
+| where unique_dest_ports > 100
+| eval severity=case(unique_dest_ports > 500, "critical", unique_dest_ports > 200, "high", 1==1, "medium")
+| eval attack_technique="T1046", tactic="Discovery"
+| table _time src_ip unique_dest_ports unique_targets connection_count severity attack_technique
